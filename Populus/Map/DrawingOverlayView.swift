@@ -244,7 +244,3 @@ final class DrawingOverlayView: NSView {
         CATransaction.commit()
     }
 }
-
-enum Palette {
-    static let shape = NSColor(calibratedRed: 1.0, green: 0.82, blue: 0.32, alpha: 1)
-}

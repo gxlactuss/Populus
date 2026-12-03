@@ -1,4 +1,4 @@
-import AppKit
+import Foundation
 import ImageIO
 import MapKit
 import UniformTypeIdentifiers
@@ -40,7 +40,11 @@ final class DensityTileOverlay: MKTileOverlay {
         tileSize = CGSize(width: 256, height: 256)
         minimumZ = 0
         maximumZ = 22
+        #if os(iOS)
+        cache.totalCostLimit = 24 << 20
+        #else
         cache.totalCostLimit = 96 << 20
+        #endif
     }
 
     override func loadTile(at path: MKTileOverlayPath, result: @escaping (Data?, (any Error)?) -> Void) {

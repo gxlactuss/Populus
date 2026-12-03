@@ -1,6 +1,6 @@
 // Draws the app icon: a globe with real coastlines and a gold lasso around it.
 //
-// Usage: swift Scripts/make_icon.swift <continents.outline> <AppIcon.appiconset dir>
+// Usage: swift Scripts/make_icon.swift <continents.outline> <AppIcon.appiconset dir> [--ios]
 
 import AppKit
 import CoreGraphics
@@ -9,10 +9,11 @@ import ImageIO
 import UniformTypeIdentifiers
 
 let args = CommandLine.arguments
-guard args.count == 3 else {
-    print("usage: swift make_icon.swift <continents.outline> <AppIcon.appiconset>")
+guard args.count == 3 || (args.count == 4 && args[3] == "--ios") else {
+    print("usage: swift make_icon.swift <continents.outline> <AppIcon.appiconset> [--ios]")
     exit(1)
 }
+let ios = args.count == 4
 
 // MARK: Outline file (same format as RegionOutlines in the app)
 
@@ -97,11 +98,12 @@ func lasso(_ ctx: CGContext, front: Bool) {
 func drawIcon(rings: [Ring]) -> CGImage {
     let ctx = CGContext(data: nil, width: Int(size), height: Int(size), bitsPerComponent: 8, bytesPerRow: 0,
                         space: CGColorSpace(name: CGColorSpace.sRGB)!,
-                        bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                        bitmapInfo: (ios ? CGImageAlphaInfo.noneSkipLast : .premultipliedLast).rawValue)!
 
     // Rounded square on the standard macOS icon grid.
-    let tile = CGPath(roundedRect: CGRect(x: 100, y: 100, width: 824, height: 824), cornerWidth: 185, cornerHeight: 185,
-                      transform: nil)
+    let tile = ios ? CGPath(rect: CGRect(x: 0, y: 0, width: size, height: size), transform: nil)
+        : CGPath(roundedRect: CGRect(x: 100, y: 100, width: 824, height: 824), cornerWidth: 185, cornerHeight: 185,
+                 transform: nil)
     ctx.saveGState()
     ctx.setShadow(offset: CGSize(width: 0, height: -10), blur: 24, color: color(0x000000, 0.35))
     ctx.addPath(tile)
@@ -227,11 +229,16 @@ let icon = drawIcon(rings: readOutline(args[1]))
 let out = URL(fileURLWithPath: args[2])
 try! FileManager.default.createDirectory(at: out, withIntermediateDirectories: true)
 var images: [[String: String]] = []
-for points in [16, 32, 128, 256, 512] {
-    for scale in [1, 2] {
-        let name = "icon_\(points)x\(points)\(scale == 2 ? "@2x" : "").png"
-        writePNG(scaled(icon, to: points * scale), to: out.appendingPathComponent(name))
-        images.append(["idiom": "mac", "size": "\(points)x\(points)", "scale": "\(scale)x", "filename": name])
+if ios {
+    writePNG(icon, to: out.appendingPathComponent("icon.png"))
+    images.append(["idiom": "universal", "platform": "ios", "size": "1024x1024", "filename": "icon.png"])
+} else {
+    for points in [16, 32, 128, 256, 512] {
+        for scale in [1, 2] {
+            let name = "icon_\(points)x\(points)\(scale == 2 ? "@2x" : "").png"
+            writePNG(scaled(icon, to: points * scale), to: out.appendingPathComponent(name))
+            images.append(["idiom": "mac", "size": "\(points)x\(points)", "scale": "\(scale)x", "filename": name])
+        }
     }
 }
 let contents: [String: Any] = ["images": images, "info": ["version": 1, "author": "xcode"]]

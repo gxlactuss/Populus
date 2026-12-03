@@ -12,13 +12,21 @@ struct TargetCard: View {
                 .contentTransition(.opacity)
             HStack(alignment: .firstTextBaseline, spacing: 8) {
                 Text(Format.people(state.target))
+                    #if os(macOS)
                     .font(.system(size: 34, weight: .bold, design: .rounded))
+                    #else
+                    .font(.system(size: 28, weight: .bold, design: .rounded))
+                    #endif
                     .monospacedDigit()
                     .contentTransition(.numericText(value: state.target))
                 Text("people")
                     .font(.title3)
                     .foregroundStyle(.secondary)
             }
+            #if os(iOS)
+            .lineLimit(1)
+            .minimumScaleFactor(0.6)
+            #endif
             RegionChip(region: state.region)
                 .id(state.region)
                 .transition(.opacity.combined(with: .scale(scale: 0.9)))
@@ -31,7 +39,11 @@ struct TargetCard: View {
                 .transition(.opacity)
             }
         }
+        #if os(macOS)
         .padding(.horizontal, 28)
+        #else
+        .padding(.horizontal, 16)
+        #endif
         .padding(.vertical, 12)
         .glassEffect(.regular, in: .rect(cornerRadius: 24))
         .animation(.spring(response: 0.45, dampingFraction: 0.8), value: state.target)
@@ -58,6 +70,10 @@ private struct RegionChip: View {
                 .background(.orange.opacity(0.2), in: Capsule())
         }
         .font(.callout.weight(.semibold))
+        #if os(iOS)
+        .lineLimit(1)
+        .minimumScaleFactor(0.7)
+        #endif
         .foregroundStyle(.orange)
     }
 }

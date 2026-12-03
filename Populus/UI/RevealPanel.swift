@@ -16,6 +16,7 @@ struct RevealPanel: View {
     @State private var showVerdict = false
     @State private var showDetails = false
     @State private var shareFile: URL?
+    @State private var shareFinished = false
 
     private var total: Double { result.population.total }
     private var ratio: Double { total / target }
@@ -112,7 +113,11 @@ struct RevealPanel: View {
             .controlSize(.large)
         }
         .padding(22)
+        #if os(macOS)
         .frame(width: 340)
+        #else
+        .frame(maxWidth: 500)
+        #endif
         .glassEffect(.regular, in: .rect(cornerRadius: 28))
         .onAppear(perform: animateIn)
         .task { await makeShareFile() }
@@ -124,7 +129,14 @@ struct RevealPanel: View {
                 Image(systemName: "square.and.arrow.up")
             }
             .buttonStyle(.glass)
+            .accessibilityLabel("Share result")
             .help("Share this result")
+        } else if shareFinished {
+            ShareLink(item: ShareCard.text(target: target, total: total, region: region)) {
+                Image(systemName: "square.and.arrow.up")
+            }
+            .buttonStyle(.glass)
+            .accessibilityLabel("Share result")
         } else {
             ProgressView()
                 .controlSize(.small)
@@ -134,9 +146,14 @@ struct RevealPanel: View {
 
     /// Writes the share picture to a temporary PNG, so every share target (Save, Copy, Messages…) can take it.
     private func makeShareFile() async {
-        guard let image = await ShareCard.image(shape: shape, target: target, total: total, region: region, style: style),
-              let tiff = image.tiffRepresentation,
+        defer { shareFinished = true }
+        guard let image = await ShareCard.image(shape: shape, target: target, total: total, region: region, style: style) else { return }
+        #if os(macOS)
+        guard let tiff = image.tiffRepresentation,
               let png = NSBitmapImageRep(data: tiff)?.representation(using: .png, properties: [:]) else { return }
+        #else
+        guard let png = image.pngData() else { return }
+        #endif
         let url = FileManager.default.temporaryDirectory.appending(path: "Populus result.png")
         guard (try? png.write(to: url)) != nil else { return }
         shareFile = url

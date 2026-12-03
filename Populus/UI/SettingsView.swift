@@ -3,7 +3,9 @@ import SwiftUI
 struct SettingsView: View {
     @Bindable var state: GameState
     @Bindable var audio = Audio.shared
+    #if os(macOS)
     @Bindable var updates = UpdateChecker.shared
+    #endif
 
     var body: some View {
         Form {
@@ -37,15 +39,27 @@ struct SettingsView: View {
                 Toggle("Sound Effects", isOn: $audio.effectsOn)
             }
 
+            #if os(macOS)
             Section("Updates") {
                 Toggle("Check for updates on launch", isOn: $updates.checksOnLaunch)
                 LabeledContent("Version \(UpdateChecker.currentVersion)") {
                     Button("Check Now") { updates.checkNow() }
                 }
             }
+            #else
+            Section("About") {
+                LabeledContent("Version", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "")
+                Link("Populus on GitHub", destination: Links.repo)
+                Text("Population: GHS-POP, European Commission JRC, CC BY 4.0. Borders and places: Natural Earth. Night lights: NASA VIIRS Black Marble via GIBS. Music: Komiku, CC0. Inspired by Headcount from FlightQ.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            #endif
         }
         .formStyle(.grouped)
+        #if os(macOS)
         .frame(width: 420)
         .fixedSize(horizontal: false, vertical: true)
+        #endif
     }
 }

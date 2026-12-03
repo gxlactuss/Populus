@@ -61,7 +61,19 @@ final class Audio {
         player.play()
     }
 
+    #if os(iOS)
+    @ObservationIgnored private var active = true
+
+    func setActive(_ active: Bool) {
+        self.active = active
+        updateMusic()
+    }
+    #endif
+
     private func updateMusic() {
+        #if os(iOS)
+        guard active else { music.pause(); return }
+        #endif
         if musicOn { music.play() } else { music.pause() }
     }
 

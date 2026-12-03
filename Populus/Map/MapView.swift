@@ -1,6 +1,7 @@
 import MapKit
 import SwiftUI
 
+#if os(macOS)
 /// MapKit's map without the scroll edge blur macOS puts under the toolbar. In full screen
 /// that blur grows to cover the whole map.
 final class PlainMapView: MKMapView {
@@ -47,6 +48,33 @@ final class MapContainerView: NSView {
     required init?(coder: NSCoder) { fatalError() }
 }
 
+#else
+final class MapContainerView: UIView {
+    let mapView = MKMapView()
+    let drawingView = DrawingOverlayView()
+    var onFirstLayout: (() -> Void)?
+
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        addSubview(mapView)
+        addSubview(drawingView)
+        drawingView.installGestures()
+    }
+
+    required init?(coder: NSCoder) { fatalError() }
+
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        mapView.frame = bounds
+        drawingView.frame = bounds
+        if bounds.width > 0, let first = onFirstLayout {
+            onFirstLayout = nil
+            first()
+        }
+    }
+}
+#endif
+
 /// A frozen picture of part of the map and the area it covers.
 struct Backdrop {
     let image: CGImage
@@ -85,7 +113,7 @@ final class ShapeRenderer: MKPolygonRenderer {
     }
 }
 
-struct MapView: NSViewRepresentable {
+struct MapView: MapRepresentable {
     var style: MapStyle
     var densityVisible: Bool
     var shape: [GeoPoint]?
@@ -104,6 +132,7 @@ struct MapView: NSViewRepresentable {
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
+    #if os(macOS)
     func makeNSView(context: Context) -> MapContainerView {
         let view = MapContainerView()
         context.coordinator.attach(view, parent: self)
@@ -117,6 +146,22 @@ struct MapView: NSViewRepresentable {
     static func dismantleNSView(_ view: MapContainerView, coordinator: Coordinator) {
         coordinator.detach()
     }
+
+    #else
+    func makeUIView(context: Context) -> MapContainerView {
+        let view = MapContainerView()
+        context.coordinator.attach(view, parent: self)
+        return view
+    }
+
+    func updateUIView(_ view: MapContainerView, context: Context) {
+        context.coordinator.sync(self)
+    }
+
+    static func dismantleUIView(_ view: MapContainerView, coordinator: Coordinator) {
+        coordinator.detach()
+    }
+    #endif
 
     @MainActor
     final class Coordinator: NSObject, MKMapViewDelegate {
@@ -151,7 +196,9 @@ struct MapView: NSViewRepresentable {
         private let nightOverlay = NightLightsOverlay()
         private lazy var densityOverlay: DensityTileOverlay? = PopulationGrid.shared.map(DensityTileOverlay.init)
         private var shapeOverlay: MKPolygon?
+        #if os(macOS)
         private var keyMonitor: Any?
+        #endif
         private var fadeTimer: Timer?
         private var pulseTimer: Timer?
         private var regionSettled = false
@@ -165,7 +212,9 @@ struct MapView: NSViewRepresentable {
             map.isPitchEnabled = false
             map.isRotateEnabled = false
             map.showsCompass = false
+            #if os(macOS)
             map.showsZoomControls = true
+            #endif
             map.showsScale = false
 
             drawing.onCommit = { [weak self] pts in
@@ -176,9 +225,12 @@ struct MapView: NSViewRepresentable {
             drawing.onMoveBegan = { [weak self] in self?.shapeRenderer?.alpha = 0 }
             drawing.onMoveEnded = { [weak self] delta in self?.finishMove(delta) }
 
+            #if os(macOS)
             keyMonitor = NSEvent.addLocalMonitorForEvents(matching: [.keyDown, .keyUp]) { [weak self] event in
                 self?.handleKey(event) ?? event
             }
+
+            #endif
 
             sync(parent)
             view.onFirstLayout = { [weak self] in
@@ -197,8 +249,12 @@ struct MapView: NSViewRepresentable {
         }
 
         func detach() {
+            #if os(macOS)
             if let keyMonitor { NSEvent.removeMonitor(keyMonitor) }
             keyMonitor = nil
+            #endif
+            fadeTimer?.invalidate()
+            pulseTimer?.invalidate()
         }
 
         func sync(_ p: MapView) {
@@ -247,7 +303,14 @@ struct MapView: NSViewRepresentable {
         }
 
         /// The top clears the toolbar and the target card.
-        private static let regionPadding = NSEdgeInsets(top: 180, left: 40, bottom: 120, right: 40)
+        private var regionPadding: MapInsets {
+            #if os(macOS)
+            return MapInsets(top: 180, left: 40, bottom: 120, right: 40)
+            #else
+            let compact = map.bounds.height < 500
+            return MapInsets(top: compact ? 110 : 200, left: 24, bottom: compact ? 90 : 300, right: 24)
+            #endif
+        }
 
         private func perform(_ target: FocusRequest.Target) {
             switch target {
@@ -258,7 +321,7 @@ struct MapView: NSViewRepresentable {
                 guard let b = r.bounds else { return }
                 clearLocks()
                 flyingToRegion = r
-                map.setVisibleMapRect(Self.rect(b), edgePadding: Self.regionPadding, animated: true)
+                map.setVisibleMapRect(Self.rect(b), edgePadding: regionPadding, animated: true)
             case .shape(let s):
                 fly(to: s)
             }
@@ -327,7 +390,7 @@ struct MapView: NSViewRepresentable {
         /// The picture behind a country round; nil for other rounds.
         private func makeBackdrop(for region: Region, style: MapStyle) async -> Backdrop? {
             guard case .country = region, let b = region.bounds else { return nil }
-            let fit = map.mapRectThatFits(Self.rect(b), edgePadding: Self.regionPadding)
+            let fit = map.mapRectThatFits(Self.rect(b), edgePadding: regionPadding)
             // Twice the fly-in view each way, to cover panning to the edges and zooming out a little.
             var rect = fit.insetBy(dx: -fit.width / 2, dy: -fit.height / 2)
             rect.origin.y = max(0, rect.minY)
@@ -373,12 +436,16 @@ struct MapView: NSViewRepresentable {
         /// Draws the round's opening view off screen. MapKit keeps the tiles in a cache shared
         /// with the map view, and the night lights land in the overlay's URL cache.
         private func warmTiles(for next: Region, style: MapStyle) async {
-            let rect = next.bounds.map { map.mapRectThatFits(Self.rect($0), edgePadding: Self.regionPadding) } ?? Self.worldRect
+            let rect = next.bounds.map { map.mapRectThatFits(Self.rect($0), edgePadding: regionPadding) } ?? Self.worldRect
             let options = MKMapSnapshotter.Options()
             options.mapRect = rect
             options.size = map.bounds.size
             options.preferredConfiguration = map.preferredConfiguration
+            #if os(macOS)
             options.appearance = map.appearance
+            #else
+            options.traitCollection = map.traitCollection
+            #endif
             _ = try? await MKMapSnapshotter(options: options).start()
             if style == .night {
                 let z = Int(log2(MKMapSize.world.width / rect.width * map.bounds.width / 256).rounded(.up))
@@ -391,16 +458,27 @@ struct MapView: NSViewRepresentable {
             options.mapRect = rect
             options.size = size
             options.preferredConfiguration = MKImageryMapConfiguration(elevationStyle: .flat)
-            guard let shot = try? await MKMapSnapshotter(options: options).start(),
-                  let image = shot.image.cgImage(forProposedRect: nil, context: nil, hints: nil) else { return nil }
+            guard let shot = try? await MKMapSnapshotter(options: options).start() else { return nil }
+            #if os(macOS)
+            guard let image = shot.image.cgImage(forProposedRect: nil, context: nil, hints: nil) else { return nil }
+            #else
+            guard let image = shot.image.cgImage else { return nil }
+            #endif
             // MapKit can snap to a slightly different zoom than asked, so measure where two points
             // landed (snapshot y points up) and work out the area the image really covers.
             let a = MKMapPoint(x: rect.midX, y: rect.midY)
             let b = MKMapPoint(x: rect.midX + rect.width / 4, y: rect.midY + rect.height / 4)
             let pa = shot.point(for: a.coordinate), pb = shot.point(for: b.coordinate)
-            let sx = (pb.x - pa.x) / (b.x - a.x), sy = (pa.y - pb.y) / (b.y - a.y)
+            let sx = (pb.x - pa.x) / (b.x - a.x)
+            #if os(macOS)
+            let sy = (pa.y - pb.y) / (b.y - a.y)
+            let top = shot.image.size.height - pa.y
+            #else
+            let sy = (pb.y - pa.y) / (b.y - a.y)
+            let top = pa.y
+            #endif
             let s = shot.image.size
-            return Backdrop(image: image, rect: MKMapRect(x: a.x - pa.x / sx, y: a.y - (s.height - pa.y) / sy,
+            return Backdrop(image: image, rect: MKMapRect(x: a.x - pa.x / sx, y: a.y - top / sy,
                                                           width: s.width / sx, height: s.height / sy))
         }
 
@@ -504,7 +582,8 @@ struct MapView: NSViewRepresentable {
         // MARK: Style
 
         private func apply(style: MapStyle, animated: Bool) {
-            if animated, let layer = container?.layer {
+            let transitionLayer = container?.layer
+            if animated, let layer = transitionLayer {
                 let t = CATransition()
                 t.type = .fade
                 t.duration = 0.8
@@ -517,13 +596,21 @@ struct MapView: NSViewRepresentable {
                 let config = MKHybridMapConfiguration(elevationStyle: .flat)
                 config.pointOfInterestFilter = .excludingAll
                 map.preferredConfiguration = config
+                #if os(macOS)
                 map.appearance = NSAppearance(named: .aqua)
+                #else
+                map.overrideUserInterfaceStyle = .light
+                #endif
                 map.removeOverlay(nightOverlay)
             case .night:
                 let config = MKStandardMapConfiguration(elevationStyle: .flat, emphasisStyle: .muted)
                 config.pointOfInterestFilter = .excludingAll
                 map.preferredConfiguration = config
+                #if os(macOS)
                 map.appearance = NSAppearance(named: .darkAqua)
+                #else
+                map.overrideUserInterfaceStyle = .dark
+                #endif
                 insert(nightOverlay)
                 updateNightAlpha()
             }
@@ -611,9 +698,13 @@ struct MapView: NSViewRepresentable {
 
         private func fly(to s: [GeoPoint]) {
             let rect = Self.polygon(s).boundingMapRect
+            #if os(macOS)
             let padX = min(420, map.bounds.width * 0.35)
-            map.setVisibleMapRect(rect, edgePadding: NSEdgeInsets(top: 150, left: 80, bottom: 150, right: padX),
+            map.setVisibleMapRect(rect, edgePadding: MapInsets(top: 150, left: 80, bottom: 150, right: padX),
                                   animated: true)
+            #else
+            map.setVisibleMapRect(rect, edgePadding: regionPadding, animated: true)
+            #endif
         }
 
         private func finishMove(_ delta: CGSize) {
@@ -677,6 +768,7 @@ struct MapView: NSViewRepresentable {
 
         // MARK: Keys
 
+        #if os(macOS)
         private func handleKey(_ event: NSEvent) -> NSEvent? {
             guard event.window === container?.window,
                   !(event.window?.firstResponder is NSTextView) else { return event }
@@ -693,6 +785,8 @@ struct MapView: NSViewRepresentable {
                 return event
             }
         }
+
+        #endif
 
         // MARK: Region persistence
 
@@ -718,13 +812,13 @@ struct MapView: NSViewRepresentable {
             }
             if overlay === regionDim, let dim = regionDim {
                 let r = DimRenderer(multiPolygon: dim)
-                r.fillColor = NSColor.black.withAlphaComponent(0.55)
+                r.fillColor = PlatformColor.black.withAlphaComponent(0.55)
                 r.backdrop = backdrop
                 return r
             }
             if overlay === regionBorder, let border = regionBorder {
                 let r = MKMultiPolylineRenderer(multiPolyline: border)
-                r.strokeColor = NSColor.white.withAlphaComponent(0.75)
+                r.strokeColor = PlatformColor.white.withAlphaComponent(0.75)
                 r.lineWidth = 1.5
                 r.lineJoin = .round
                 return r

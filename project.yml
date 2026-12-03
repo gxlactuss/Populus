@@ -3,6 +3,7 @@ options:
   bundleIdPrefix: com.mohitsamant
   deploymentTarget:
     macOS: "26.0"
+    iOS: "26.0"
 settings:
   base:
     SWIFT_VERSION: "5.0"
@@ -18,6 +19,7 @@ targets:
       - path: Populus
         excludes:
           - "Resources/Data"
+          - "iOS"
       - path: Populus/Resources/Data
         type: folder
         buildPhase: resources
@@ -50,4 +52,69 @@ targets:
       base:
         TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Populus.app/Contents/MacOS/Populus"
         BUNDLE_LOADER: "$(TEST_HOST)"
+        GENERATE_INFOPLIST_FILE: YES
+  PopulusIOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: Populus
+        excludes:
+          - "Resources/Data"
+          - "Info.plist"
+          - "Populus.entitlements"
+          - "UI/ContentView.swift"
+          - "UI/ToolPalette.swift"
+          - "Map/DrawingOverlayView.swift"
+          - "Util/UpdateChecker.swift"
+      - path: Populus/Resources/Data
+        type: folder
+        buildPhase: resources
+    info:
+      path: Populus/iOS/Info.plist
+      properties:
+        CFBundleDisplayName: Populus
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mohitsamant.Populus
+        PRODUCT_MODULE_NAME: Populus
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIconIOS
+        CODE_SIGN_IDENTITY: "Apple Development"
+        CODE_SIGN_STYLE: Automatic
+        SUPPORTS_MACCATALYST: NO
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: NO
+        GENERATE_INFOPLIST_FILE: YES
+  PopulusIOSTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [PopulusTests]
+    dependencies:
+      - target: PopulusIOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mohitsamant.PopulusIOSTests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/PopulusIOS.app/PopulusIOS"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+        GENERATE_INFOPLIST_FILE: YES
+  PopulusIOSUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [PopulusIOSTests]
+    dependencies:
+      - target: PopulusIOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mohitsamant.PopulusIOSUITests
         GENERATE_INFOPLIST_FILE: YES

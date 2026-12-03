@@ -2,8 +2,14 @@ import MapKit
 import SwiftUI
 
 /// A picture of a guess for sharing: the map under the shape, with the target and result on top.
+#if os(macOS)
+typealias ShareImage = NSImage
+#else
+typealias ShareImage = UIImage
+#endif
+
 struct ShareCard: View {
-    let map: NSImage
+    let map: ShareImage
     let target: Double
     let total: Double
     let region: Region
@@ -14,9 +20,15 @@ struct ShareCard: View {
         let ratio = total / target
         let verdict = Verdict(ratio: ratio)
         ZStack(alignment: .bottomLeading) {
+            #if os(macOS)
             Image(nsImage: map)
                 .resizable()
                 .frame(width: Self.size.width, height: Self.size.height)
+            #else
+            Image(uiImage: map)
+                .resizable()
+                .frame(width: Self.size.width, height: Self.size.height)
+            #endif
             LinearGradient(colors: [.clear, .black.opacity(0.75)], startPoint: .center, endPoint: .bottom)
             VStack(alignment: .leading, spacing: 6) {
                 Text("\(region.flag ?? "") \(region == .world ? "Anywhere on Earth" : region.name)")
@@ -60,16 +72,20 @@ struct ShareCard: View {
 
     /// Renders the card as a PNG-ready image, or nil if the map can't be drawn.
     @MainActor
-    static func image(shape: [GeoPoint], target: Double, total: Double, region: Region, style: MapStyle) async -> NSImage? {
+    static func image(shape: [GeoPoint], target: Double, total: Double, region: Region, style: MapStyle) async -> ShareImage? {
         guard let map = await snapshot(shape, style: style) else { return nil }
         let renderer = ImageRenderer(content: ShareCard(map: map, target: target, total: total, region: region))
         renderer.scale = 2
+        #if os(macOS)
         return renderer.nsImage
+        #else
+        return renderer.uiImage
+        #endif
     }
 
     /// The map around `shape` with the shape drawn on it.
     @MainActor
-    private static func snapshot(_ shape: [GeoPoint], style: MapStyle) async -> NSImage? {
+    private static func snapshot(_ shape: [GeoPoint], style: MapStyle) async -> ShareImage? {
         // Same projection as MapView, so shapes past ±180° stay in one piece.
         let w = MKMapSize.world.width
         let pts = shape.map { g in
@@ -92,12 +108,20 @@ struct ShareCard: View {
             let config = MKHybridMapConfiguration(elevationStyle: .flat)
             config.pointOfInterestFilter = .excludingAll
             options.preferredConfiguration = config
+            #if os(macOS)
             options.appearance = NSAppearance(named: .aqua)
+            #else
+            options.traitCollection = UITraitCollection(userInterfaceStyle: .light)
+            #endif
         case .night:
             let config = MKStandardMapConfiguration(elevationStyle: .flat, emphasisStyle: .muted)
             config.pointOfInterestFilter = .excludingAll
             options.preferredConfiguration = config
+            #if os(macOS)
             options.appearance = NSAppearance(named: .darkAqua)
+            #else
+            options.traitCollection = UITraitCollection(userInterfaceStyle: .dark)
+            #endif
         }
         guard let shot = try? await MKMapSnapshotter(options: options).start() else { return nil }
 
@@ -107,6 +131,7 @@ struct ShareCard: View {
         let pa = shot.point(for: a.coordinate), pb = shot.point(for: b.coordinate)
         let sx = (pb.x - pa.x) / (b.x - a.x), sy = (pb.y - pa.y) / (b.y - a.y)
 
+        #if os(macOS)
         let image = shot.image
         image.lockFocus()
         let path = NSBezierPath()
@@ -123,5 +148,22 @@ struct ShareCard: View {
         path.stroke()
         image.unlockFocus()
         return image
+        #else
+        return UIGraphicsImageRenderer(size: shot.image.size).image { _ in
+            shot.image.draw(at: .zero)
+            let path = UIBezierPath()
+            for (i, p) in pts.enumerated() {
+                let q = CGPoint(x: pa.x + (p.x - a.x) * sx, y: pa.y + (p.y - a.y) * sy)
+                if i == 0 { path.move(to: q) } else { path.addLine(to: q) }
+            }
+            path.close()
+            Palette.shape.withAlphaComponent(0.16).setFill()
+            path.fill()
+            path.lineWidth = 3
+            path.lineJoinStyle = .round
+            Palette.shape.setStroke()
+            path.stroke()
+        }
+        #endif
     }
 }

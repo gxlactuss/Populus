@@ -10,7 +10,7 @@
   <img src="docs/screenshot.png" width="800" alt="Populus showing a country round in Indonesia">
 </p>
 
-Populus is a macOS game. Each round gives you a target, like "enclose 7.5 million people in Indonesia". Draw a shape on the map, press Return, and see how close you got, based on real population data down to 100 m squares.
+Populus is a macOS and iOS game. Each round gives you a target, like "enclose 7.5 million people in Indonesia". Draw a shape on the map, then guess and see how close you got, based on real population data down to 100 m squares.
 
 <p align="center">
   <a href="https://github.com/gxlactuss/Populus/releases/latest"><b>⬇️ Download Populus for Mac</b></a>
@@ -78,6 +78,14 @@ Scripts/fetch_data.sh        # downloads the ~220 MB of data files
 xcodegen generate
 open Populus.xcodeproj
 ```
+
+Choose the **Populus** scheme for macOS, or **PopulusIOS** for iPhone and iPad. The iOS app requires iOS 26 or later. Both targets share the population data, game rules, map overlays and history format. The iOS interface and touch drawing are in `Populus/iOS/`.
+
+For iOS, choose an iPhone or iPad simulator and run. To install on a physical device, select your Apple development team under Signing & Capabilities for the PopulusIOS target, then choose your connected device. TestFlight and App Store distribution require signing and an App Store Connect setup. There is no published iOS download yet.
+
+On iOS, drag with one finger to draw. Select the hand tool to pan and pinch to zoom. For polygons, tap points, then tap the first point to close. Tap Guess to count, and View map to dismiss the result panel. The map menu opens settings, history, day/night mode and the tutorial.
+
+Run tests with either scheme in Xcode. PopulusIOS includes the shared population tests, PNG rendering tests and simulator UI tests for drawing, undo, guessing, sharing, history, settings, the tutorial and landscape layout. Map imagery needs an internet connection; population calculations use the bundled data.
 
 The data files are too big for git, so they are attached to the [`data-v1` release](https://github.com/gxlactuss/Populus/releases/tag/data-v1). To rebuild them from the original sources instead, see the scripts in `Scripts/` (run them with [uv](https://docs.astral.sh/uv/)):
 

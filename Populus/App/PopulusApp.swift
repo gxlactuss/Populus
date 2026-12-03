@@ -5,6 +5,11 @@ struct PopulusApp: App {
     @State private var state = GameState()
 
     var body: some Scene {
+        #if os(iOS)
+        WindowGroup {
+            MobileContentView(state: state)
+        }
+        #else
         Window("Populus", id: "main") {
             ContentView(state: state)
                 .frame(minWidth: 960, minHeight: 640)
@@ -16,9 +21,11 @@ struct PopulusApp: App {
         Settings {
             SettingsView(state: state)
         }
+        #endif
     }
 }
 
+#if os(macOS)
 struct GameCommands: Commands {
     @Bindable var state: GameState
 
@@ -96,6 +103,7 @@ struct GameCommands: Commands {
         ])
     }
 }
+#endif
 
 enum Links {
     static let repo = URL(string: "https://github.com/gxlactuss/Populus")!

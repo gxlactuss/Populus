@@ -7,53 +7,116 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		002591F3AE0308F51766C0F5 /* HistorySidebar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33EF235B34935F2A8AAE80ED /* HistorySidebar.swift */; };
 		036C80AA61007ED1F02D5D40 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 861DAECDB03EB1925CCD0A71 /* SettingsView.swift */; };
+		07C53F4FBA3CA9C3C4BBDEE2 /* highscore.caf in Resources */ = {isa = PBXBuildFile; fileRef = 895A92D386B516D5FA0BA6E0 /* highscore.caf */; };
+		08668D3E525D3A9CC196BD9E /* champ_de_tournesol.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 4830F73D8A987AE08C9758DB /* champ_de_tournesol.m4a */; };
+		0B42CEC71632C9AB1C36F386 /* MobileContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FA40CAE1309D4A046F2B97F /* MobileContentView.swift */; };
 		0C2FB71462A2CD2E7A8F39AE /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = E627D9E0CDFC71169329D6F0 /* UpdateChecker.swift */; };
+		13E4884038F6249185B6467C /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 861DAECDB03EB1925CCD0A71 /* SettingsView.swift */; };
+		14310AC71C61747C89533577 /* TutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C3D3EA557C2CF8CB7196CAA /* TutorialView.swift */; };
+		150D207C2A3EF1FC5B4451B6 /* RevealPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A948E8031B40F725E694D589 /* RevealPanel.swift */; };
+		1648923FB271AB8F0986EBD8 /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72067938943EFAC471380A /* Platform.swift */; };
+		191BB5FCAFC64F7A3E67918C /* Audio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06D9944140E0683F41BD0276 /* Audio.swift */; };
 		1AA620B8CAB85033D9FAB104 /* RevealPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A948E8031B40F725E694D589 /* RevealPanel.swift */; };
 		1E38644AAB741EDC47B1F44D /* quiet_saturday.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D3AC7AB81A83AC7F7C84668F /* quiet_saturday.m4a */; };
 		21046C0D5A3CF8178738CAC5 /* PopulationGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F75EAA5BFC6CD7EB8EEA560 /* PopulationGrid.swift */; };
 		2554F7288D7EED4C860E033E /* good.caf in Resources */ = {isa = PBXBuildFile; fileRef = B42329192A459D3B891E8F07 /* good.caf */; };
+		25A9D8AC79D347F88EBEBA6E /* Data in Resources */ = {isa = PBXBuildFile; fileRef = 44B952B7D831A6532E51B09D /* Data */; };
+		26C8C305E8CE59C1A959C7EA /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 7C8C1467687E1ADF719EB0EF /* PrivacyInfo.xcprivacy */; };
 		27250BEAFA4620146626E00C /* round.caf in Resources */ = {isa = PBXBuildFile; fileRef = AC1FDBACE142091F7A870C0F /* round.caf */; };
+		2B4FD391466A5FCA0837EC65 /* click.caf in Resources */ = {isa = PBXBuildFile; fileRef = 8E24B28C326BED21BD39321C /* click.caf */; };
 		30BA933B171417BDAF2125C5 /* Regions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25A5EAB662DC3B5385CD466E /* Regions.swift */; };
+		391BCADE853363A53272D633 /* ShareCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9CAB7EAF9EAE8D619E338D5 /* ShareCard.swift */; };
 		3F7D4BC5559436B06419E2C7 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C82E526F297539AF8422D023 /* Assets.xcassets */; };
 		40F9FE986D2A6C7633ECDE88 /* chill_out_theme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 4CE9E02A3FDC686E0D7CD7C0 /* chill_out_theme.m4a */; };
 		41201F7B36702FE9554BCB97 /* DensityLegend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B52599616E6ECB49687CAEF /* DensityLegend.swift */; };
+		41223505172CB65E7EBF1D3A /* travel_to_the_horizon.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BBFFC3D2FDEFDA62864208E2 /* travel_to_the_horizon.m4a */; };
 		4AF40C54C021ACE8B541A265 /* highscore.caf in Resources */ = {isa = PBXBuildFile; fileRef = 895A92D386B516D5FA0BA6E0 /* highscore.caf */; };
 		4D7EE6EDA2A5D476590AE500 /* TileOverlays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4550856DC634CC2B480D04A4 /* TileOverlays.swift */; };
+		57ABE259473152307175A784 /* undo.caf in Resources */ = {isa = PBXBuildFile; fileRef = 0F9C52B23F3545EE347FEE4C /* undo.caf */; };
+		57B4D608FD26E0725CC94265 /* PopulusApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E748A0878548A2F2FAAEACA /* PopulusApp.swift */; };
+		57C9E72B7AF8D1804E6A9573 /* MapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FEF54CF8300C7B1E8DADFA3 /* MapView.swift */; };
+		5B2294C7DD68470D0CBED07A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C82E526F297539AF8422D023 /* Assets.xcassets */; };
 		6361FE8C9749218F0CF9E0C9 /* Cities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7195DFE2CD3498326572EA9D /* Cities.swift */; };
+		6432A1EF8F51E2A5BA841422 /* Format.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D3DFC660687ADE8C0CF511A /* Format.swift */; };
 		68C8EDCCCCA7D4623212D003 /* sunset_on_the_beach.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 71C551A3971F25415474B936 /* sunset_on_the_beach.m4a */; };
 		72B8DAB41918BB889FCF79FB /* DrawingOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E130119EDCCFDB4E1A0D389 /* DrawingOverlayView.swift */; };
+		739C145CBA852BEB42119E89 /* chill_out_theme.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 4CE9E02A3FDC686E0D7CD7C0 /* chill_out_theme.m4a */; };
+		76E33DA8940E41B9260AF48E /* TargetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F56256034F202EF4A0C27418 /* TargetCard.swift */; };
+		7A2A8A6A8123E4A0E80AA4ED /* IOSRenderingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C6942AB8F41086D6FFF0C22 /* IOSRenderingTests.swift */; };
+		7A794F42072299BECAD5EB80 /* quiet_saturday.m4a in Resources */ = {isa = PBXBuildFile; fileRef = D3AC7AB81A83AC7F7C84668F /* quiet_saturday.m4a */; };
+		7AADE827F456F14273612D93 /* PopulationGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F75EAA5BFC6CD7EB8EEA560 /* PopulationGrid.swift */; };
 		7F2074BDD9DA9A52F9B98FA5 /* ToolPalette.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCEC4748C9B3216543F53D52 /* ToolPalette.swift */; };
 		815E872D057DA720543716C0 /* PopulusApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E748A0878548A2F2FAAEACA /* PopulusApp.swift */; };
 		84429062D06D2B4E75F5CBAA /* ShapeTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F86ED0D851D047841D8983D /* ShapeTools.swift */; };
 		877C26837C8A936EA85B2FE0 /* Audio.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06D9944140E0683F41BD0276 /* Audio.swift */; };
+		88A33BFEA5866F4102F293E9 /* round.caf in Resources */ = {isa = PBXBuildFile; fileRef = AC1FDBACE142091F7A870C0F /* round.caf */; };
+		8BA5D6085BF3AD7FE40C559E /* Platform.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D72067938943EFAC471380A /* Platform.swift */; };
 		8FFF45A6A23BB6DB860FFAF7 /* great.caf in Resources */ = {isa = PBXBuildFile; fileRef = CB934EF47E7F226AA36242E7 /* great.caf */; };
+		99FF1B39CC16FCE8AE859A1C /* MobileFlowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A580EF9CB31580B730BA8A7 /* MobileFlowTests.swift */; };
+		9B488F5F33B40B1936B48DFA /* friends_2018.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7E65F375F937D836B9257637 /* friends_2018.m4a */; };
+		9BC3AA853F00D4436CFD27FC /* good.caf in Resources */ = {isa = PBXBuildFile; fileRef = B42329192A459D3B891E8F07 /* good.caf */; };
 		9C245E68A40AC0878091810F /* draw.caf in Resources */ = {isa = PBXBuildFile; fileRef = 4EBE6822E78321B227C4A254 /* draw.caf */; };
+		A08F9FE035F1DF0E0AAA7D75 /* PolygonRasterizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E0057C52ABA3CCCFDB211B3 /* PolygonRasterizer.swift */; };
 		A357D537593E8F4BB9E94AA9 /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B182F6AAB596930CB242295 /* LoadingView.swift */; };
 		A5E416633E4AA2E99E7D3644 /* PolygonRasterizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E0057C52ABA3CCCFDB211B3 /* PolygonRasterizer.swift */; };
 		A946C8DC6F7165FB9BF6B0AF /* MapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3FEF54CF8300C7B1E8DADFA3 /* MapView.swift */; };
+		A9B276711208C489917647B6 /* TileOverlays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4550856DC634CC2B480D04A4 /* TileOverlays.swift */; };
+		AB36B3DC46E96915C355CB97 /* DensityLegend.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B52599616E6ECB49687CAEF /* DensityLegend.swift */; };
 		AF17B54D2347859D1881BE58 /* down_the_river.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 09F80E47DDB73677083DC9D1 /* down_the_river.m4a */; };
+		B2C314870F5DF05695BCB3F3 /* ShapeTools.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5F86ED0D851D047841D8983D /* ShapeTools.swift */; };
+		B694C7C9EEB405BB69959438 /* bad.caf in Resources */ = {isa = PBXBuildFile; fileRef = ECE2F43AB146DDF0133B0F81 /* bad.caf */; };
+		B6FC3F8B8760FF32783485D7 /* LoadingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0B182F6AAB596930CB242295 /* LoadingView.swift */; };
 		B7A1C961C667C0D7BE7BFE9D /* PopulationGridTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A99E396FBF5515B5BDDA5CFB /* PopulationGridTests.swift */; };
+		BDF6AA2E2269051ECA7A8CA3 /* LaunchFeatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85E9824F24F8BED8C76D5372 /* LaunchFeatureTests.swift */; };
 		BE055B71079D6B53D21ECDEF /* ShareCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9CAB7EAF9EAE8D619E338D5 /* ShareCard.swift */; };
 		BF8CAFC91BCED3347C28C0A0 /* TargetCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F56256034F202EF4A0C27418 /* TargetCard.swift */; };
 		C6CEDC886DF436EE7A6683FC /* click.caf in Resources */ = {isa = PBXBuildFile; fileRef = 8E24B28C326BED21BD39321C /* click.caf */; };
+		CBDF269FD8F91263DEE871CE /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAF3E6B68D6569077C29AC10 /* GameState.swift */; };
 		CC106E755B094992CCAC7E4A /* GameState.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAF3E6B68D6569077C29AC10 /* GameState.swift */; };
 		CC31E0D39F0B32B76C0B6ECE /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5747A68FC21461807AE6813F /* ContentView.swift */; };
+		CF94A9455DEB0F399C516178 /* sunset_on_the_beach.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 71C551A3971F25415474B936 /* sunset_on_the_beach.m4a */; };
 		CFCA38791A01C43925A6BCCD /* friends_2018.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 7E65F375F937D836B9257637 /* friends_2018.m4a */; };
 		D3DD4AC9C9E8837258CAA536 /* Format.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D3DFC660687ADE8C0CF511A /* Format.swift */; };
+		D3E9923FDF70D36E276D8E50 /* draw.caf in Resources */ = {isa = PBXBuildFile; fileRef = 4EBE6822E78321B227C4A254 /* draw.caf */; };
 		D45E6ADB3A3A4DAE5F97E283 /* undo.caf in Resources */ = {isa = PBXBuildFile; fileRef = 0F9C52B23F3545EE347FEE4C /* undo.caf */; };
 		D6D338FD87F448672023C914 /* bad.caf in Resources */ = {isa = PBXBuildFile; fileRef = ECE2F43AB146DDF0133B0F81 /* bad.caf */; };
+		D7BBF563DBCA7C6C2B43A97F /* Cities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7195DFE2CD3498326572EA9D /* Cities.swift */; };
+		DB9F41746CFFE35AAAFBC811 /* IOSRenderingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C6942AB8F41086D6FFF0C22 /* IOSRenderingTests.swift */; };
+		DFAB9D74531696F5323B325E /* down_the_river.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 09F80E47DDB73677083DC9D1 /* down_the_river.m4a */; };
 		E0BF347E791D341A8C746376 /* Data in Resources */ = {isa = PBXBuildFile; fileRef = 44B952B7D831A6532E51B09D /* Data */; };
 		E24C3865B196B798427C992C /* travel_to_the_horizon.m4a in Resources */ = {isa = PBXBuildFile; fileRef = BBFFC3D2FDEFDA62864208E2 /* travel_to_the_horizon.m4a */; };
+		E5E29DFB2596A18B510E1C7B /* time.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F1643A1A387474A5BACF0A3F /* time.m4a */; };
 		E806D3285B568320BC414942 /* guess.caf in Resources */ = {isa = PBXBuildFile; fileRef = 03537350862B083E4719A5BC /* guess.caf */; };
 		ED03378CD2924874B9F520DF /* TutorialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C3D3EA557C2CF8CB7196CAA /* TutorialView.swift */; };
+		F03F78469F27DF7DABD7EED0 /* DrawingOverlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F45D5A8C3FAA1569063B5FA0 /* DrawingOverlayView.swift */; };
+		F15A95B0EED19D4D6A89EFE8 /* PopulationGridTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A99E396FBF5515B5BDDA5CFB /* PopulationGridTests.swift */; };
 		F1E20D04DBCD89CC3A5F1C91 /* HistorySidebar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33EF235B34935F2A8AAE80ED /* HistorySidebar.swift */; };
+		F28510897ACEEDE83A06ED46 /* great.caf in Resources */ = {isa = PBXBuildFile; fileRef = CB934EF47E7F226AA36242E7 /* great.caf */; };
 		F4FFBD8368B372675B299801 /* LaunchFeatureTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 85E9824F24F8BED8C76D5372 /* LaunchFeatureTests.swift */; };
+		F64EC7D288A784AF23A574BA /* Regions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25A5EAB662DC3B5385CD466E /* Regions.swift */; };
+		F6F4AE5DAD83DC3E555F3DBF /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 55E911574F34C2D4A68EAC2B /* Assets.xcassets */; };
 		F8780309E9D8AD0BA877F1DB /* time.m4a in Resources */ = {isa = PBXBuildFile; fileRef = F1643A1A387474A5BACF0A3F /* time.m4a */; };
+		FAE3D6C041467474CB92C66E /* guess.caf in Resources */ = {isa = PBXBuildFile; fileRef = 03537350862B083E4719A5BC /* guess.caf */; };
 		FD000CA9307A631E85049C2A /* champ_de_tournesol.m4a in Resources */ = {isa = PBXBuildFile; fileRef = 4830F73D8A987AE08C9758DB /* champ_de_tournesol.m4a */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
+		66C29A8FA43B95E29669B2FD /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6E761215942BEB882AFDAB65 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 13F7FF9F9E85042ED7C147D8;
+			remoteInfo = PopulusIOS;
+		};
+		89EC14ED43681B328E542103 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 6E761215942BEB882AFDAB65 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 13F7FF9F9E85042ED7C147D8;
+			remoteInfo = PopulusIOS;
+		};
 		B793C8C015CB0763FE72735F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 6E761215942BEB882AFDAB65 /* Project object */;
@@ -65,7 +128,9 @@
 
 /* Begin PBXFileReference section */
 		03537350862B083E4719A5BC /* guess.caf */ = {isa = PBXFileReference; path = guess.caf; sourceTree = "<group>"; };
+		058EA1198F769DBFEFC69E18 /* PopulusIOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PopulusIOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		06D9944140E0683F41BD0276 /* Audio.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Audio.swift; sourceTree = "<group>"; };
+		072D4665AFFF51C453256863 /* PopulusIOSUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PopulusIOSUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		09F80E47DDB73677083DC9D1 /* down_the_river.m4a */ = {isa = PBXFileReference; path = down_the_river.m4a; sourceTree = "<group>"; };
 		0B182F6AAB596930CB242295 /* LoadingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadingView.swift; sourceTree = "<group>"; };
 		0F75EAA5BFC6CD7EB8EEA560 /* PopulationGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopulationGrid.swift; sourceTree = "<group>"; };
@@ -75,6 +140,7 @@
 		25A5EAB662DC3B5385CD466E /* Regions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Regions.swift; sourceTree = "<group>"; };
 		33EF235B34935F2A8AAE80ED /* HistorySidebar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistorySidebar.swift; sourceTree = "<group>"; };
 		3C3D3EA557C2CF8CB7196CAA /* TutorialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorialView.swift; sourceTree = "<group>"; };
+		3D72067938943EFAC471380A /* Platform.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Platform.swift; sourceTree = "<group>"; };
 		3FEF54CF8300C7B1E8DADFA3 /* MapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapView.swift; sourceTree = "<group>"; };
 		44B952B7D831A6532E51B09D /* Data */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Data; path = Populus/Resources/Data; sourceTree = SOURCE_ROOT; };
 		4550856DC634CC2B480D04A4 /* TileOverlays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TileOverlays.swift; sourceTree = "<group>"; };
@@ -82,20 +148,27 @@
 		4CE9E02A3FDC686E0D7CD7C0 /* chill_out_theme.m4a */ = {isa = PBXFileReference; path = chill_out_theme.m4a; sourceTree = "<group>"; };
 		4E748A0878548A2F2FAAEACA /* PopulusApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopulusApp.swift; sourceTree = "<group>"; };
 		4EBE6822E78321B227C4A254 /* draw.caf */ = {isa = PBXFileReference; path = draw.caf; sourceTree = "<group>"; };
+		55E911574F34C2D4A68EAC2B /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5747A68FC21461807AE6813F /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		5A580EF9CB31580B730BA8A7 /* MobileFlowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileFlowTests.swift; sourceTree = "<group>"; };
 		5BAA252078F4BCE8F5C453BB /* Populus.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Populus.entitlements; sourceTree = "<group>"; };
 		5F86ED0D851D047841D8983D /* ShapeTools.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShapeTools.swift; sourceTree = "<group>"; };
+		5FA40CAE1309D4A046F2B97F /* MobileContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MobileContentView.swift; sourceTree = "<group>"; };
 		69ACC17972C4CC82A252D9DB /* Populus.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Populus.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		6E0057C52ABA3CCCFDB211B3 /* PolygonRasterizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PolygonRasterizer.swift; sourceTree = "<group>"; };
 		6E130119EDCCFDB4E1A0D389 /* DrawingOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawingOverlayView.swift; sourceTree = "<group>"; };
 		7195DFE2CD3498326572EA9D /* Cities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Cities.swift; sourceTree = "<group>"; };
 		71C551A3971F25415474B936 /* sunset_on_the_beach.m4a */ = {isa = PBXFileReference; path = sunset_on_the_beach.m4a; sourceTree = "<group>"; };
+		7C6942AB8F41086D6FFF0C22 /* IOSRenderingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IOSRenderingTests.swift; sourceTree = "<group>"; };
+		7C8C1467687E1ADF719EB0EF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		7E65F375F937D836B9257637 /* friends_2018.m4a */ = {isa = PBXFileReference; path = friends_2018.m4a; sourceTree = "<group>"; };
+		83575AF97B77C00F2D3A573C /* PopulusIOSTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PopulusIOSTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		85E9824F24F8BED8C76D5372 /* LaunchFeatureTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchFeatureTests.swift; sourceTree = "<group>"; };
 		861DAECDB03EB1925CCD0A71 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
 		895A92D386B516D5FA0BA6E0 /* highscore.caf */ = {isa = PBXFileReference; path = highscore.caf; sourceTree = "<group>"; };
 		8D3DFC660687ADE8C0CF511A /* Format.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Format.swift; sourceTree = "<group>"; };
 		8E24B28C326BED21BD39321C /* click.caf */ = {isa = PBXFileReference; path = click.caf; sourceTree = "<group>"; };
+		9FA2F2B7E374EE8F06CACB15 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A948E8031B40F725E694D589 /* RevealPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RevealPanel.swift; sourceTree = "<group>"; };
 		A99E396FBF5515B5BDDA5CFB /* PopulationGridTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopulationGridTests.swift; sourceTree = "<group>"; };
 		AC1FDBACE142091F7A870C0F /* round.caf */ = {isa = PBXFileReference; path = round.caf; sourceTree = "<group>"; };
@@ -109,6 +182,7 @@
 		E627D9E0CDFC71169329D6F0 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		ECE2F43AB146DDF0133B0F81 /* bad.caf */ = {isa = PBXFileReference; path = bad.caf; sourceTree = "<group>"; };
 		F1643A1A387474A5BACF0A3F /* time.m4a */ = {isa = PBXFileReference; path = time.m4a; sourceTree = "<group>"; };
+		F45D5A8C3FAA1569063B5FA0 /* DrawingOverlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DrawingOverlayView.swift; sourceTree = "<group>"; };
 		F56256034F202EF4A0C27418 /* TargetCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TargetCard.swift; sourceTree = "<group>"; };
 		FCEC4748C9B3216543F53D52 /* ToolPalette.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ToolPalette.swift; sourceTree = "<group>"; };
 		FE9A8FD6C52BA9A26687892B /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -120,6 +194,7 @@
 			children = (
 				06D9944140E0683F41BD0276 /* Audio.swift */,
 				8D3DFC660687ADE8C0CF511A /* Format.swift */,
+				3D72067938943EFAC471380A /* Platform.swift */,
 				E627D9E0CDFC71169329D6F0 /* UpdateChecker.swift */,
 			);
 			path = Util;
@@ -129,9 +204,24 @@
 			isa = PBXGroup;
 			children = (
 				69ACC17972C4CC82A252D9DB /* Populus.app */,
+				058EA1198F769DBFEFC69E18 /* PopulusIOS.app */,
+				83575AF97B77C00F2D3A573C /* PopulusIOSTests.xctest */,
+				072D4665AFFF51C453256863 /* PopulusIOSUITests.xctest */,
 				107D733783360B4BC14FBBC1 /* PopulusTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		0C1FBB9EBF4D6DB9EF58F72F /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				55E911574F34C2D4A68EAC2B /* Assets.xcassets */,
+				F45D5A8C3FAA1569063B5FA0 /* DrawingOverlayView.swift */,
+				9FA2F2B7E374EE8F06CACB15 /* Info.plist */,
+				5FA40CAE1309D4A046F2B97F /* MobileContentView.swift */,
+				7C8C1467687E1ADF719EB0EF /* PrivacyInfo.xcprivacy */,
+			);
+			path = iOS;
 			sourceTree = "<group>";
 		};
 		1928DBF3D1E15D3CFC74557A /* Model */ = {
@@ -147,6 +237,7 @@
 			children = (
 				44B952B7D831A6532E51B09D /* Data */,
 				A2977EC485D4F8958BE3513E /* Populus */,
+				6EB8A0E13CF2BD667913F7AA /* PopulusIOSTests */,
 				C76CE0CCC1703536EB198093 /* PopulusTests */,
 				08A71FAE2CF373E1BDB2E9D5 /* Products */,
 			);
@@ -161,6 +252,14 @@
 				25A5EAB662DC3B5385CD466E /* Regions.swift */,
 			);
 			path = Data;
+			sourceTree = "<group>";
+		};
+		6EB8A0E13CF2BD667913F7AA /* PopulusIOSTests */ = {
+			isa = PBXGroup;
+			children = (
+				5A580EF9CB31580B730BA8A7 /* MobileFlowTests.swift */,
+			);
+			path = PopulusIOSTests;
 			sourceTree = "<group>";
 		};
 		781353FB6770271F067DFBEE /* UI */ = {
@@ -212,6 +311,7 @@
 				5BAA252078F4BCE8F5C453BB /* Populus.entitlements */,
 				B5A5062F04987095F5D71CB0 /* App */,
 				387BBACF149F3E78DEED4BA4 /* Data */,
+				0C1FBB9EBF4D6DB9EF58F72F /* iOS */,
 				FC23AEEA926B5D42D5BADA69 /* Map */,
 				1928DBF3D1E15D3CFC74557A /* Model */,
 				E6596D83EC6A19804E8C5199 /* Resources */,
@@ -232,6 +332,7 @@
 		C76CE0CCC1703536EB198093 /* PopulusTests */ = {
 			isa = PBXGroup;
 			children = (
+				7C6942AB8F41086D6FFF0C22 /* IOSRenderingTests.swift */,
 				85E9824F24F8BED8C76D5372 /* LaunchFeatureTests.swift */,
 				A99E396FBF5515B5BDDA5CFB /* PopulationGridTests.swift */,
 			);
@@ -260,6 +361,60 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		13F7FF9F9E85042ED7C147D8 /* PopulusIOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 95741458961848F1BCEE9DDE /* Build configuration list for PBXNativeTarget "PopulusIOS" */;
+			buildPhases = (
+				67051BE2F718284C750E4B34 /* Sources */,
+				1A229A2EDCF991D5FD97DCCE /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PopulusIOS;
+			packageProductDependencies = (
+			);
+			productName = PopulusIOS;
+			productReference = 058EA1198F769DBFEFC69E18 /* PopulusIOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+		14F120A2FE69F68CFFD9BE71 /* PopulusIOSUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D97529D21F0F77046541CE6A /* Build configuration list for PBXNativeTarget "PopulusIOSUITests" */;
+			buildPhases = (
+				5F7A7E63312536C808466FC3 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				1BA86C31CA809C08B427C217 /* PBXTargetDependency */,
+			);
+			name = PopulusIOSUITests;
+			packageProductDependencies = (
+			);
+			productName = PopulusIOSUITests;
+			productReference = 072D4665AFFF51C453256863 /* PopulusIOSUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		3494664C58EB517A4532D4DD /* PopulusIOSTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 17389129B304A8DBB2869103 /* Build configuration list for PBXNativeTarget "PopulusIOSTests" */;
+			buildPhases = (
+				5A54C95B7F87454BCF9CECB9 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				4858072875CD057E6C7E58FA /* PBXTargetDependency */,
+			);
+			name = PopulusIOSTests;
+			packageProductDependencies = (
+			);
+			productName = PopulusIOSTests;
+			productReference = 83575AF97B77C00F2D3A573C /* PopulusIOSTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		6C99C42EA27F987964E60468 /* PopulusTests */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = A092F14E4DD2A1D85B167918 /* Build configuration list for PBXNativeTarget "PopulusTests" */;
@@ -305,6 +460,17 @@
 				BuildIndependentTargetsInParallel = YES;
 				LastUpgradeCheck = 1430;
 				TargetAttributes = {
+					13F7FF9F9E85042ED7C147D8 = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Automatic;
+					};
+					14F120A2FE69F68CFFD9BE71 = {
+						DevelopmentTeam = "";
+						TestTargetID = 13F7FF9F9E85042ED7C147D8;
+					};
+					3494664C58EB517A4532D4DD = {
+						DevelopmentTeam = "";
+					};
 					6C99C42EA27F987964E60468 = {
 						DevelopmentTeam = "";
 					};
@@ -329,11 +495,42 @@
 			targets = (
 				710D6B0F53CB5B573EE371D6 /* Populus */,
 				6C99C42EA27F987964E60468 /* PopulusTests */,
+				13F7FF9F9E85042ED7C147D8 /* PopulusIOS */,
+				3494664C58EB517A4532D4DD /* PopulusIOSTests */,
+				14F120A2FE69F68CFFD9BE71 /* PopulusIOSUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		1A229A2EDCF991D5FD97DCCE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5B2294C7DD68470D0CBED07A /* Assets.xcassets in Resources */,
+				F6F4AE5DAD83DC3E555F3DBF /* Assets.xcassets in Resources */,
+				25A9D8AC79D347F88EBEBA6E /* Data in Resources */,
+				26C8C305E8CE59C1A959C7EA /* PrivacyInfo.xcprivacy in Resources */,
+				B694C7C9EEB405BB69959438 /* bad.caf in Resources */,
+				08668D3E525D3A9CC196BD9E /* champ_de_tournesol.m4a in Resources */,
+				739C145CBA852BEB42119E89 /* chill_out_theme.m4a in Resources */,
+				2B4FD391466A5FCA0837EC65 /* click.caf in Resources */,
+				DFAB9D74531696F5323B325E /* down_the_river.m4a in Resources */,
+				D3E9923FDF70D36E276D8E50 /* draw.caf in Resources */,
+				9B488F5F33B40B1936B48DFA /* friends_2018.m4a in Resources */,
+				9BC3AA853F00D4436CFD27FC /* good.caf in Resources */,
+				F28510897ACEEDE83A06ED46 /* great.caf in Resources */,
+				FAE3D6C041467474CB92C66E /* guess.caf in Resources */,
+				07C53F4FBA3CA9C3C4BBDEE2 /* highscore.caf in Resources */,
+				7A794F42072299BECAD5EB80 /* quiet_saturday.m4a in Resources */,
+				88A33BFEA5866F4102F293E9 /* round.caf in Resources */,
+				CF94A9455DEB0F399C516178 /* sunset_on_the_beach.m4a in Resources */,
+				E5E29DFB2596A18B510E1C7B /* time.m4a in Resources */,
+				41223505172CB65E7EBF1D3A /* travel_to_the_horizon.m4a in Resources */,
+				57ABE259473152307175A784 /* undo.caf in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		ADE6AF2D17D12B8665AEAE88 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -367,8 +564,56 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DB9F41746CFFE35AAAFBC811 /* IOSRenderingTests.swift in Sources */,
 				F4FFBD8368B372675B299801 /* LaunchFeatureTests.swift in Sources */,
 				B7A1C961C667C0D7BE7BFE9D /* PopulationGridTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5A54C95B7F87454BCF9CECB9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				7A2A8A6A8123E4A0E80AA4ED /* IOSRenderingTests.swift in Sources */,
+				BDF6AA2E2269051ECA7A8CA3 /* LaunchFeatureTests.swift in Sources */,
+				F15A95B0EED19D4D6A89EFE8 /* PopulationGridTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5F7A7E63312536C808466FC3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				99FF1B39CC16FCE8AE859A1C /* MobileFlowTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		67051BE2F718284C750E4B34 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				191BB5FCAFC64F7A3E67918C /* Audio.swift in Sources */,
+				D7BBF563DBCA7C6C2B43A97F /* Cities.swift in Sources */,
+				AB36B3DC46E96915C355CB97 /* DensityLegend.swift in Sources */,
+				F03F78469F27DF7DABD7EED0 /* DrawingOverlayView.swift in Sources */,
+				6432A1EF8F51E2A5BA841422 /* Format.swift in Sources */,
+				CBDF269FD8F91263DEE871CE /* GameState.swift in Sources */,
+				002591F3AE0308F51766C0F5 /* HistorySidebar.swift in Sources */,
+				B6FC3F8B8760FF32783485D7 /* LoadingView.swift in Sources */,
+				57C9E72B7AF8D1804E6A9573 /* MapView.swift in Sources */,
+				0B42CEC71632C9AB1C36F386 /* MobileContentView.swift in Sources */,
+				8BA5D6085BF3AD7FE40C559E /* Platform.swift in Sources */,
+				A08F9FE035F1DF0E0AAA7D75 /* PolygonRasterizer.swift in Sources */,
+				7AADE827F456F14273612D93 /* PopulationGrid.swift in Sources */,
+				57B4D608FD26E0725CC94265 /* PopulusApp.swift in Sources */,
+				F64EC7D288A784AF23A574BA /* Regions.swift in Sources */,
+				150D207C2A3EF1FC5B4451B6 /* RevealPanel.swift in Sources */,
+				13E4884038F6249185B6467C /* SettingsView.swift in Sources */,
+				B2C314870F5DF05695BCB3F3 /* ShapeTools.swift in Sources */,
+				391BCADE853363A53272D633 /* ShareCard.swift in Sources */,
+				76E33DA8940E41B9260AF48E /* TargetCard.swift in Sources */,
+				A9B276711208C489917647B6 /* TileOverlays.swift in Sources */,
+				14310AC71C61747C89533577 /* TutorialView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -386,6 +631,7 @@
 				F1E20D04DBCD89CC3A5F1C91 /* HistorySidebar.swift in Sources */,
 				A357D537593E8F4BB9E94AA9 /* LoadingView.swift in Sources */,
 				A946C8DC6F7165FB9BF6B0AF /* MapView.swift in Sources */,
+				1648923FB271AB8F0986EBD8 /* Platform.swift in Sources */,
 				A5E416633E4AA2E99E7D3644 /* PolygonRasterizer.swift in Sources */,
 				21046C0D5A3CF8178738CAC5 /* PopulationGrid.swift in Sources */,
 				815E872D057DA720543716C0 /* PopulusApp.swift in Sources */,
@@ -410,9 +656,70 @@
 			target = 710D6B0F53CB5B573EE371D6 /* Populus */;
 			targetProxy = B793C8C015CB0763FE72735F /* PBXContainerItemProxy */;
 		};
+		1BA86C31CA809C08B427C217 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 13F7FF9F9E85042ED7C147D8 /* PopulusIOS */;
+			targetProxy = 66C29A8FA43B95E29669B2FD /* PBXContainerItemProxy */;
+		};
+		4858072875CD057E6C7E58FA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 13F7FF9F9E85042ED7C147D8 /* PopulusIOS */;
+			targetProxy = 89EC14ED43681B328E542103 /* PBXContainerItemProxy */;
+		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
+		271F8EA0B0A1D4CD36B758A7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mohitsamant.PopulusIOSTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PopulusIOS.app/PopulusIOS";
+			};
+			name = Debug;
+		};
+		6C9635057A6A62110A949AC4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mohitsamant.PopulusIOSUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PopulusIOS;
+			};
+			name = Debug;
+		};
+		6D1B1C3B9A3EA580B10A0DFC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mohitsamant.PopulusIOSUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PopulusIOS;
+			};
+			name = Release;
+		};
 		7274E3ADA00B6E5978F9EE18 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -467,13 +774,13 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
@@ -494,6 +801,44 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.mohitsamant.PopulusTests;
 				SDKROOT = macosx;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Populus.app/Contents/MacOS/Populus";
+			};
+			name = Debug;
+		};
+		A366A0AD542610AFE9DBD0AB /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mohitsamant.PopulusIOSTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PopulusIOS.app/PopulusIOS";
+			};
+			name = Release;
+		};
+		AA11FEA62B2C8C9C266E04AD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconIOS;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Populus/iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mohitsamant.Populus;
+				PRODUCT_MODULE_NAME = Populus;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
 		};
@@ -563,12 +908,12 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 1.1.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
@@ -589,6 +934,27 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.mohitsamant.PopulusTests;
 				SDKROOT = macosx;
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Populus.app/Contents/MacOS/Populus";
+			};
+			name = Release;
+		};
+		E0D3D6BF93A792CAD0EFC96C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIconIOS;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = Populus/iOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.mohitsamant.Populus;
+				PRODUCT_MODULE_NAME = Populus;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
 		};
@@ -613,11 +979,29 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		17389129B304A8DBB2869103 /* Build configuration list for PBXNativeTarget "PopulusIOSTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				271F8EA0B0A1D4CD36B758A7 /* Debug */,
+				A366A0AD542610AFE9DBD0AB /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		357EC512A24F3DC5C20584A9 /* Build configuration list for PBXProject "Populus" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				7274E3ADA00B6E5978F9EE18 /* Debug */,
 				C79289157225D8E8E259C09B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		95741458961848F1BCEE9DDE /* Build configuration list for PBXNativeTarget "PopulusIOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA11FEA62B2C8C9C266E04AD /* Debug */,
+				E0D3D6BF93A792CAD0EFC96C /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
@@ -636,6 +1020,15 @@
 			buildConfigurations = (
 				F823F0D7FDF4E47105AD2678 /* Debug */,
 				AB1EE5BAC93C193E9F791A2A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D97529D21F0F77046541CE6A /* Build configuration list for PBXNativeTarget "PopulusIOSUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6C9635057A6A62110A949AC4 /* Debug */,
+				6D1B1C3B9A3EA580B10A0DFC /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

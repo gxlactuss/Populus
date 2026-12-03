@@ -13,6 +13,7 @@ final class LaunchFeatureTests: XCTestCase {
         }
     }
 
+    #if os(macOS)
     private func release(_ tag: String, prerelease: Bool = false) -> UpdateChecker.Release {
         UpdateChecker.Release(tagName: tag, htmlURL: URL(string: "https://example.com/\(tag)")!,
                               draft: false, prerelease: prerelease)
@@ -27,4 +28,5 @@ final class LaunchFeatureTests: XCTestCase {
     func testVersionsCompareNumerically() {
         XCTAssertEqual(UpdateChecker.newest(in: [release("v1.9.0"), release("v1.10.0")], newerThan: "1.2")?.tagName, "v1.10.0")
     }
+    #endif
 }

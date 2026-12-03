@@ -9,10 +9,10 @@ struct LassoSpinner: View {
             let t = context.date.timeIntervalSinceReferenceDate
             ZStack {
                 Circle()
-                    .stroke(Color(nsColor: Palette.shape).opacity(0.18), lineWidth: lineWidth)
+                    .stroke(Palette.color.opacity(0.18), lineWidth: lineWidth)
                 Circle()
                     .trim(from: 0, to: 0.18 + 0.12 * sin(t * 2.4))
-                    .stroke(Color(nsColor: Palette.shape), style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
+                    .stroke(Palette.color, style: StrokeStyle(lineWidth: lineWidth, lineCap: .round))
                     .rotationEffect(.degrees(t * 300))
             }
         }
@@ -29,42 +29,19 @@ struct SplashView: View {
                            startPoint: .top, endPoint: .bottom)
                 .ignoresSafeArea()
 
-            VStack(spacing: 30) {
-                ZStack {
-                    Image(nsImage: NSApp.applicationIconImage)
-                        .resizable()
-                        .frame(width: 168, height: 168)
-                    LassoSpinner(lineWidth: 4)
-                        .frame(width: 210, height: 210)
+            #if os(iOS)
+            GeometryReader { geometry in
+                ScrollView {
+                    content
+                        .padding(24)
+                        .frame(maxWidth: .infinity, minHeight: geometry.size.height)
                 }
-
-                VStack(spacing: 6) {
-                    Text("Populus")
-                        .font(.system(size: 44, weight: .bold, design: .rounded))
-                    Text("Getting the planet ready…")
-                        .font(.title3)
-                        .foregroundStyle(.secondary)
-                }
-
-                VStack(spacing: 8) {
-                    Label("Did you know?", systemImage: "lightbulb.fill")
-                        .font(.caption.weight(.semibold))
-                        .textCase(.uppercase)
-                        .foregroundStyle(Color(nsColor: Palette.shape))
-                    Text(FunFacts.all[fact])
-                        .font(.title3)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                        .id(fact)
-                        .transition(.opacity.combined(with: .offset(y: 8)))
-                }
-                .padding(.horizontal, 28)
-                .padding(.vertical, 20)
-                .frame(width: 520)
-                .frame(minHeight: 120)
-                .glassEffect(.regular, in: .rect(cornerRadius: 20))
+                .scrollBounceBehavior(.basedOnSize)
+                .scrollIndicators(.hidden)
             }
-            .padding(40)
+            #else
+            content.padding(40)
+            #endif
         }
         .environment(\.colorScheme, .dark)
         .task {
@@ -74,9 +51,64 @@ struct SplashView: View {
             }
         }
     }
+
+    private var content: some View {
+        VStack(spacing: 30) {
+            ZStack {
+                #if os(macOS)
+                Image(nsImage: NSApp.applicationIconImage)
+                    .resizable()
+                    .frame(width: 168, height: 168)
+                #else
+                Image("LaunchIcon")
+                    .resizable()
+                    .frame(width: 132, height: 132)
+                    .clipShape(.rect(cornerRadius: 30))
+                #endif
+                LassoSpinner(lineWidth: 4)
+                    .frame(width: 210, height: 210)
+            }
+
+            VStack(spacing: 6) {
+                Text("Populus")
+                    .font(.system(size: 44, weight: .bold, design: .rounded))
+                Text("Getting the planet ready…")
+                    .font(.title3)
+                    .foregroundStyle(.secondary)
+            }
+
+            VStack(spacing: 8) {
+                Label("Did you know?", systemImage: "lightbulb.fill")
+                    .font(.caption.weight(.semibold))
+                    .textCase(.uppercase)
+                    .foregroundStyle(Palette.color)
+                Text(FunFacts.all[fact])
+                    .font(.title3)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .id(fact)
+                    .transition(.opacity.combined(with: .offset(y: 8)))
+            }
+            .padding(.horizontal, 28)
+            .padding(.vertical, 20)
+            #if os(macOS)
+            .frame(width: 520)
+            #else
+            .frame(maxWidth: 520)
+            #endif
+            .frame(minHeight: 120)
+            .glassEffect(.regular, in: .rect(cornerRadius: 20))
+        }
+    }
 }
 
 enum FunFacts {
+    #if os(macOS)
+    private static let heatmapTip = "Tip: Cmd-Shift-D shows the population heatmap after you guess."
+    #else
+    private static let heatmapTip = "Tip: the flame button shows the population heatmap after you guess."
+    #endif
+
     static let all = [
         "More than half of all people live inside one circle with a radius of about 4,000 km, centred on Southeast Asia. It's called the Valeriepieris circle.",
         "The world passed 8 billion people on 15 November 2022, according to the UN.",
@@ -97,6 +129,6 @@ enum FunFacts {
         "Nigeria has more people than any other country in Africa.",
         "Bangladesh fits over 170 million people into an area only a little bigger than Greece.",
         "This game's city maps count people in squares about 100 m wide.",
-        "Tip: Cmd-Shift-D shows the population heatmap after you guess.",
+        heatmapTip,
     ]
 }
